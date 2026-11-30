@@ -2,16 +2,18 @@
 (function () {
   'use strict';
   const awardUrl = 'https://www.a21italy.it/premio-emilio-dalessio-2026-premiati-i-giovani-laureati-che-promuovono-la-sostenibilita-dei-territori/';
+  const zenodoUrl = 'https://zenodo.org/search?q=creators.name%3A%22Tabatabaei%2C%20Mahdiyeh%22';
+  const zenodoIcon = 'data:image/png;base64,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';
   const nav = document.querySelector('nav.links');
   if (!nav) return;
 
   const instagram = nav.querySelector('a[href*="instagram.com"]');
   if (instagram) {
-    instagram.href = awardUrl;
+    instagram.href = zenodoUrl;
     instagram.rel = 'noopener noreferrer';
     instagram.target = '_blank';
-    instagram.setAttribute('aria-label', 'First Prize — official Emilio D’Alessio Award announcement');
-    instagram.innerHTML = '<strong><img src="assets/agenda21-mark-icon.png" width="27" height="27" alt="" loading="lazy"/>First Prize</strong><span aria-hidden="true">↗</span>';
+    instagram.setAttribute('aria-label', 'Zenodo — public research outputs');
+    instagram.innerHTML = '<strong><img src="' + zenodoIcon + '" width="27" height="27" alt="" loading="lazy"/>Zenodo</strong><span aria-hidden="true">↗</span>';
   }
 
   const facebook = nav.querySelector('a[href*="facebook.com"]');
@@ -21,13 +23,11 @@
     facebook.target = '_blank';
     facebook.title = 'Academia.edu — personal profile link to be added';
     facebook.innerHTML = '<strong><img src="https://www.google.com/s2/favicons?domain=academia.edu&amp;sz=128" width="27" height="27" alt="" loading="lazy"/>Academia.edu</strong><span aria-hidden="true">↗</span>';
-    // Correct the URL escaped in HTML when assigned via innerHTML.
     const favicon = facebook.querySelector('img');
     if (favicon) favicon.src = 'https://www.google.com/s2/favicons?domain=academia.edu&sz=128';
   }
 
-  // Keep the original HTML, profile portrait, all ten research logos,
-  // and the original red UniBo dissertation button entirely unchanged.
+  // Preserve the original HTML, profile portrait, academic logos and thesis button.
   if (document.querySelector('#awards-and-mobility')) return;
   const styles = document.createElement('style');
   styles.id = 'mt-research-2026-styles';
@@ -42,7 +42,7 @@
     .mt-award-link{display:inline-block;margin:14px 0 0;color:var(--accent,#087b69);text-underline-offset:4px;font-weight:700}
     .mt-unibo-link{display:inline-flex;align-items:center;gap:11px;max-width:100%;margin:17px 0 0;padding:13px 15px;border:1px solid #dce5e0;border-radius:12px;background:#fff;color:#087b69!important;text-decoration:none!important;font-size:14px;font-weight:700;line-height:1.35;box-sizing:border-box}
     .mt-unibo-link:hover,.mt-unibo-link:focus-visible{border-color:#087b69;box-shadow:0 6px 18px rgba(7,67,55,.08)}
-    .mt-unibo-link svg{width:26px;height:26px;flex-shrink:0;display:block}
+    .mt-unibo-link img{width:26px;height:26px;flex-shrink:0;display:block;object-fit:contain}
     .mt-unibo-link .mt-unibo-outbound{font-size:20px;line-height:1;margin-left:7px;flex-shrink:0}
     .mt-photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:19px}
     .mt-photo-grid-single{grid-template-columns:1fr}
@@ -67,9 +67,9 @@
       <img class="mt-logo mt-logo-agenda" src="assets/agenda21-logo-user-supplied.png" alt="Coordinamento Agende 21 Locali Italiane" loading="lazy"/>
       <h3>First Prize — Emilio D’Alessio Award 2026</h3>
       <p>First-prize recipient at the sixth edition of the national Emilio D’Alessio Award, selected from 44 submitted theses. The award recognises the innovative methodology and relevance of the PhD research to evidence-based municipal energy planning.</p>
-      <a class="mt-unibo-link" href="https://da.unibo.it/it/news" target="_blank" rel="noopener noreferrer" aria-label="University of Bologna, Department of Architecture news">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#087b69" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5"/><path d="M4 10h16M4 21h16M6 11v8M10 11v8M14 11v8M18 11v8"/></svg>
-        <span>Department of Architecture · UniBo</span><span class="mt-unibo-outbound" aria-hidden="true">↗</span>
+      <a class="mt-unibo-link" href="${awardUrl}" target="_blank" rel="noopener noreferrer" aria-label="First Prize — official Emilio D’Alessio Award announcement">
+        <img src="assets/agenda21-mark-icon.png" alt="" width="26" height="26" loading="lazy"/>
+        <span>First Prize</span><span class="mt-unibo-outbound" aria-hidden="true">↗</span>
       </a>
       <div class="mt-photo-grid">
         <figure><img class="mt-certificate" src="assets/emilio-dalessio-first-prize-2026.jpg" alt="First-prize certificate for Mahdiyeh Tabatabaei" loading="lazy"/><figcaption>First-prize certificate, 2026</figcaption></figure>
@@ -94,7 +94,7 @@
   if (note) note.before(section);
   else (document.querySelector('main') || document.body).appendChild(section);
 
-  // Keep metadata consistent without changing the page's visible identity.
+  // A search-results URL is not an identity profile; do not add it to sameAs.
   try {
     const ld = document.querySelector('script[type="application/ld+json"]');
     if (ld) {
