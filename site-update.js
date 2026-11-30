@@ -54,6 +54,29 @@
     @media(max-width:600px){.mt-award-card{padding:19px}.mt-photo-grid{grid-template-columns:1fr}}
   `;
   document.head.appendChild(styles);
+
+  const publicationsStyles = document.createElement('style');
+  publicationsStyles.id = 'mt-publications-cta-styles';
+  publicationsStyles.textContent = `
+    :root{--ink:#282523;--muted:#6b625f;--bg:#fcfaf7;--card:#fff;--line:#e6dcd6;--accent:#bb2e29}
+    body{background:var(--bg);color:var(--ink)}header{background:#fff;border-top:5px solid var(--accent)}
+    h1,h2,.mt-pubs-card h3,.mt-award-card h3,.thesis-section h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+    h1{font-weight:500}.lead,.sub,.small,.note,.interests,.thesis-desc,.thesis-facts,.thesis-kicker,.thesis-access,.mt-award-card p{color:var(--muted)}
+    .thesis-section h3,.thesis-facts b{color:var(--ink)}.eyebrow,.link span,.mt-award-kicker,.mt-award-link{color:var(--accent)}
+    .thesis-action{background:var(--accent)}.thesis-action:hover{background:#98231f}
+    .mt-unibo-link{color:var(--accent)!important;border-color:var(--line)}.mt-unibo-link:hover,.mt-unibo-link:focus-visible{border-color:var(--accent)}
+    .link:hover,.link:focus-visible{box-shadow:0 8px 24px #bb2e2912}.logo-fallback{background:#f8eae6;color:var(--accent)}
+    .mt-publications-link{display:inline-block;color:var(--accent);font-weight:700;text-underline-offset:4px;padding:8px 0}
+    .mt-pubs-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.mt-pubs-card{padding:0 0 12px;min-width:0}.mt-pubs-card h3{font-size:23px;margin:0 0 10px}.mt-pubs-card p{color:var(--muted);margin:0 0 8px}.mt-pubs-card a{color:var(--accent);overflow-wrap:anywhere}
+    @media(max-width:650px){.mt-pubs-grid{grid-template-columns:1fr;gap:16px}}
+  `;
+  document.head.appendChild(publicationsStyles);
+  const publicationsSection = document.createElement('section');
+  publicationsSection.id = 'mt-publications-contact';
+  publicationsSection.innerHTML = `
+    <div class="divider"></div><div class="mt-pubs-grid">
+    <article class="mt-pubs-card"><div class="eyebrow">Research &amp; scholarship</div><h3>Publications</h3><p>Journal articles, conference papers, book chapters and doctoral research.</p><a class="mt-publications-link" href="publications.html">View publications <span aria-hidden="true">↗</span></a></article>
+    <article class="mt-pubs-card"><div class="eyebrow">Get in touch</div><h3>Contact</h3><p><a href="mailto:mahdiyehtabatabaei1987@gmail.com">mahdiyehtabatabaei1987@gmail.com</a></p><p><a href="mailto:mahdiyeh.tabatabaei2@unibo.it">mahdiyeh.tabatabaei2@unibo.it</a></p></article></div>`;
   const section = document.createElement('section');
   section.id = 'awards-and-mobility';
   section.className = 'mt-recognition';
@@ -93,6 +116,10 @@
   const note = document.querySelector('main .note');
   if (note) note.before(section);
   else (document.querySelector('main') || document.body).appendChild(section);
+
+  const publicationsAnchor = section.nextElementSibling;
+  if (publicationsAnchor) publicationsAnchor.before(publicationsSection);
+  else (document.querySelector('main') || document.body).appendChild(publicationsSection);
 
   // A search-results URL is not an identity profile; do not add it to sameAs.
   try {
